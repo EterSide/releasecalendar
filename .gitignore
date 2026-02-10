@@ -1,0 +1,47 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+test_*.py
+check_db.py
+
+# Logs and temporary files
+*.log
+*.txt
+startup_log.txt
+db_status.txt
+feb_analysis.txt
+
+# Loaders (can be regenerated)
+load_full_year_*.py
+reload_*.py
+standalone_loader.py
+run_loader.py

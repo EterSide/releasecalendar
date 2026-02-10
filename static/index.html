@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영화 & 게임 출시 캘린더</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1 class="title">🎬 출시 캘린더</h1>
+            <p class="subtitle">영화와 게임의 출시 예정작을 한눈에</p>
+        </header>
+
+        <!-- 캘린더 뷰 -->
+        <div id="calendar-view" class="calendar-view">
+            <!-- 년월 선택 및 네비게이션 -->
+            <div class="calendar-header">
+                <button id="prev-month" class="btn-nav">←</button>
+
+                <div class="date-selector">
+                    <select id="year-select" class="select">
+                        <!-- JavaScript로 동적 생성 -->
+                    </select>
+                    <select id="month-select" class="select">
+                        <option value="1">1월</option>
+                        <option value="2">2월</option>
+                        <option value="3">3월</option>
+                        <option value="4">4월</option>
+                        <option value="5">5월</option>
+                        <option value="6">6월</option>
+                        <option value="7">7월</option>
+                        <option value="8">8월</option>
+                        <option value="9">9월</option>
+                        <option value="10">10월</option>
+                        <option value="11">11월</option>
+                        <option value="12">12월</option>
+                    </select>
+                </div>
+
+                <button id="next-month" class="btn-nav">→</button>
+                <button id="today-btn" class="btn-today">오늘</button>
+            </div>
+
+            <!-- 탭 네비게이션 -->
+            <div class="tabs">
+                <button class="tab-btn active" data-type="movie">영화</button>
+                <button class="tab-btn" data-type="game">게임</button>
+                <button class="tab-btn" data-type="tv">TV</button>
+            </div>
+
+            <!-- 캘린더 그리드 -->
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div class="weekday">일</div>
+                    <div class="weekday">월</div>
+                    <div class="weekday">화</div>
+                    <div class="weekday">수</div>
+                    <div class="weekday">목</div>
+                    <div class="weekday">금</div>
+                    <div class="weekday">토</div>
+                </div>
+                <div id="loading-indicator" class="loading-indicator" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>데이터를 불러오는 중...</p>
+                </div>
+
+                <div class="calendar-days" id="calendar-days">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+            </div>
+
+            <!-- TBA 섹션 (날짜 미정) -->
+            <div class="calendar-tba-section" id="calendar-tba" style="display: none;">
+                <div class="tba-header">
+                    <span class="tba-icon">📅</span>
+                    <span class="tba-title">이번 달 출시 예정 (날짜 미정)</span>
+                    <span class="tba-count" id="tba-count">0</span>
+                </div>
+                <div class="tba-items" id="tba-items">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 날짜 상세 뷰 -->
+        <div id="date-detail-view" class="date-detail-view" style="display: none;">
+            <div class="detail-header">
+                <button id="back-btn" class="btn-back">← 뒤로</button>
+                <h2 id="detail-date" class="detail-title"></h2>
+            </div>
+
+            <!-- 탭 네비게이션 (상세) -->
+            <div class="tabs">
+                <button class="tab-detail active" data-type="movie">
+                    🎬 영화
+                </button>
+                <button class="tab-detail" data-type="game">
+                    🎮 게임
+                </button>
+                <button class="tab-detail" data-type="tv">
+                    📺 TV
+                </button>
+            </div>
+
+            <!-- 콘텐츠 영역 -->
+            <div id="detail-content">
+                <!-- 영화 탭 -->
+                <div id="detail-movies-content" class="tab-content active">
+                    <div id="detail-movies-grid" class="grid">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                    <div id="detail-movies-empty" class="empty" style="display: none;">
+                        <p>이 날짜에 출시 예정인 영화가 없습니다.</p>
+                    </div>
+                </div>
+
+                <!-- 게임 탭 -->
+                <div id="detail-games-content" class="tab-content">
+                    <div id="detail-games-grid" class="grid">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                    <div id="detail-games-empty" class="empty" style="display: none;">
+                        <p>이 날짜에 출시 예정인 게임이 없습니다.</p>
+                    </div>
+                </div>
+
+                <!-- TV 탭 -->
+                <div id="detail-tv-content" class="tab-content">
+                    <div id="detail-tv-grid" class="grid">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                    <div id="detail-tv-empty" class="empty" style="display: none;">
+                        <p>이 날짜에 방영 예정인 TV 프로그램이 없습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 로딩 상태 -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>로딩 중...</p>
+        </div>
+
+        <!-- 에러 메시지 -->
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <script src="/static/js/app.js" defer></script>
+
+</body>
+
+</html>
